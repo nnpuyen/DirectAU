@@ -34,6 +34,6 @@ def clean_log_files(log_dir):
             print(f"Error processing {filename}: {e}", file=sys.stderr)
 
 if __name__ == '__main__':
-    log_directory = 'log/Gowalla'
+    log_directory = 'log\Yelp'
     clean_log_files(log_directory)
     print("\nLog cleaning process complete.")
