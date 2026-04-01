@@ -70,12 +70,20 @@ def init_logger(config):
         level = logging.CRITICAL
     else:
         level = logging.INFO
+        
+    # Use the plain formatter for the file handler
     fh = logging.FileHandler(logfilepath)
     fh.setLevel(level)
     fh.setFormatter(fileformatter)
 
+    # Use the colored formatter for the stream handler
     sh = logging.StreamHandler()
     sh.setLevel(level)
     sh.setFormatter(sformatter)
 
-    logging.basicConfig(level=level, handlers=[fh, sh])
+    logger = logging.getLogger()
+    logger.setLevel(level)
+    logger.addHandler(fh)
+    logger.addHandler(sh)
+
+    return logger
